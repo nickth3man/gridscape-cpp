@@ -1,13 +1,12 @@
-# Gridscape — C++ Backend
+# The C++ implementation of Gridscape
 
-Standalone stateful canvas API backend. Owns the node model, layout, versioning, tree structure, and deletion cascades. Uses cpp-httplib and libcurl.
+Standalone stateful canvas API implementation of Gridscape. It owns the node model, layout, versioning, tree structure, and deletion cascades. Uses cpp-httplib and libcurl.
 
 ## Prerequisites
 
 - C++20 compiler (MSVC, GCC, or Clang)
 - CMake 3.20+
 - libcurl with HTTPS/TLS support
-- No frontend assets are required.
 
 Install libcurl with `vcpkg install curl`, then configure CMake with the vcpkg toolchain when needed.
 
@@ -22,7 +21,7 @@ Run `build/Release/gridscape.exe` on Windows or `build/gridscape` on Unix-like s
 
 ## Configuration
 
-Copy `.env.example` to `.env` and fill in an API key.
+Copy `.env.example` to `.env` and provide an API key.
 
 | Variable | Default | Purpose |
 |---|---|---|
@@ -45,6 +44,6 @@ Copy `.env.example` to `.env` and fill in an API key.
 | `PUT` | `/api/canvas/:id/nodes/:nid/version` | `{ versionIndex }` | `{ node }` |
 | `PUT` | `/api/canvas/:id/nodes/:nid/position` | `{ x, y }` | `{ node }` |
 | `PUT` | `/api/canvas/:id/nodes/:nid/measure` | `{ height }` | `{ ok: true }` |
-| `GET` | `/api/frontend-spec` | — | Complete visual and interaction contract |
+| `GET` | `/api/frontend-spec` | — | Complete visual behavior contract |
 
-The local `contracts/` directory contains the node schema, parser fixtures, and frontend behavior contract. This project is API-only and can be copied independently of the repository `frontend/` directory.
+The local `contracts/` directory contains the node schema, parser fixtures, and visual behavior contract. This project is self-contained.
