@@ -1,0 +1,379 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gridscape.local/contracts/frontend.behavior.json",
+  "title": "GridscapeFrontendBehavior",
+  "description": "Reference-free visual and interaction contract for a Gridscape client.",
+  "version": 1,
+  "canvas": {
+    "nodeWidth": 400,
+    "defaultNodeHeight": 400,
+    "initialScale": {
+      "desktop": 0.85,
+      "mobile": 0.6,
+      "mobileBreakpointPx": 768
+    },
+    "background": {
+      "color": "#F8F9F3",
+      "textColor": "#111111",
+      "dotColor": "#d1d5db",
+      "dotSizePx": 1,
+      "dotSpacingPx": 24,
+      "overflow": "hidden",
+      "userSelect": "none"
+    },
+    "pan": {
+      "surfaceButton": "left",
+      "surfacePointerCapture": true,
+      "surfaceCursor": {
+        "idle": "grab",
+        "dragging": "grabbing"
+      },
+      "pointerDelta": "transform = startTransform + (currentPointer - startPointer)",
+      "plainWheelDelta": "transform.x -= deltaX; transform.y -= deltaY"
+    },
+    "zoom": {
+      "minScale": 0.2,
+      "maxScale": 3,
+      "buttonStep": 0.2,
+      "wheelFactor": 0.002,
+      "modifierKeys": [
+        "Control",
+        "Meta"
+      ],
+      "origin": "pointer",
+      "buttonOrigin": "viewport-center",
+      "formula": {
+        "newScale": "clamp(previousScale + delta, minScale, maxScale)",
+        "scaleRatio": "newScale / previousScale",
+        "x": "originX - (originX - previousX) * scaleRatio",
+        "y": "originY - (originY - previousY) * scaleRatio"
+      }
+    },
+    "centering": {
+      "generatedNode": {
+        "x": "viewportWidth / 2 - nodeX * scale - nodeWidth / 2 * scale",
+        "y": "viewportHeight / 2 - nodeY * scale - 200 * scale"
+      },
+      "minimap": {
+        "x": "viewportWidth / 2 - targetX * scale",
+        "y": "viewportHeight / 2 - targetY * scale"
+      }
+    }
+  },
+  "minimap": {
+    "widthPx": 200,
+    "heightPx": 150,
+    "paddingPx": 500,
+    "minimumWorldBoundsPx": 100,
+    "nodeHeightPx": 400,
+    "scale": "min(mapWidth / worldWidth, mapHeight / worldHeight)",
+    "interaction": {
+      "pointerCapture": true,
+      "clickAndDrag": true,
+      "target": "pointer world coordinate",
+      "viewport": {
+        "x": "-transform.x / transform.scale",
+        "y": "-transform.y / transform.scale",
+        "width": "window.innerWidth / transform.scale",
+        "height": "window.innerHeight / transform.scale"
+      }
+    },
+    "style": {
+      "background": "#FFFBEA",
+      "border": "2px solid #000000",
+      "shadow": "4px 4px 0px #000000",
+      "edgeColor": "rgba(0,0,0,0.2)",
+      "edgeWidthPx": 2,
+      "nodeColor": "#000000",
+      "hoverNodeColor": "#2563eb",
+      "viewportBorder": "1.5px solid #ef4444",
+      "viewportFill": "rgba(239,68,68,0.1)",
+      "viewportTransition": "all 75ms"
+    }
+  },
+  "cards": {
+    "fontFamilies": {
+      "sans": "Space Grotesk",
+      "mono": "JetBrains Mono",
+      "serif": "Instrument Serif",
+      "display": "Tomorrow"
+    },
+    "fontSources": [
+      "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Tomorrow:wght@700&display=swap"
+    ],
+    "card": {
+      "background": "#ffffff",
+      "border": "2px solid #000000",
+      "radiusPx": 4,
+      "shadow": "4px 4px 0px #000000",
+      "widthPx": 400,
+      "transformOrigin": "top-left"
+    },
+    "toolbar": {
+      "background": "#ffffff",
+      "border": "1px solid #000000",
+      "radius": "9999px",
+      "padding": "6px 12px",
+      "shadow": "2px 2px 0px #000000",
+      "font": "JetBrains Mono",
+      "fontSize": "12px"
+    },
+    "content": {
+      "paddingPx": 20,
+      "minHeightPx": 300,
+      "maxHeightPx": 400,
+      "overflowY": "auto",
+      "fontSize": "14px",
+      "lineHeight": "relaxed",
+      "selectionColor": "#fef08a"
+    },
+    "suggestions": {
+      "background": "#FFFBEA",
+      "border": "1px solid #000000",
+      "widthPx": 256,
+      "gapPx": 12,
+      "bridgeWidthPx": 20,
+      "shadow": "2px 2px 0px rgba(0,0,0,0.2)",
+      "hoverShadow": "2px 2px 0px #000000"
+    },
+    "responsive": {
+      "mobileBreakpointPx": 768,
+      "mobileInitialScale": 0.6,
+      "desktopInitialScale": 0.85,
+      "desktopOnly": [
+        "minimap",
+        "capacityBadge"
+      ],
+      "smallScreenToolbar": "compact"
+    },
+    "versionStack": {
+      "enabledWhenVersionCountGreaterThan": 1,
+      "layers": [
+        {
+          "topPx": 4,
+          "rightPx": -6,
+          "shadow": "2px 2px 0px #000000"
+        },
+        {
+          "topPx": 8,
+          "rightPx": -12,
+          "shadow": "2px 2px 0px #000000"
+        }
+      ]
+    }
+  },
+  "connections": {
+    "parentAnchor": "right-center",
+    "childAnchor": "left-center",
+    "controlPoint1": "startX + (endX - startX) / 2, startY",
+    "controlPoint2": "startX + (endX - startX) / 2, endY",
+    "path": "M startX startY C cp1X startY, cp2X endY, endX endY",
+    "stroke": "#000000",
+    "strokeWidthPx": 2,
+    "dash": "6 4",
+    "pointerEvents": "none",
+    "zIndex": 0
+  },
+  "typewriter": {
+    "intervalMs": 20,
+    "charactersPerTick": "max(1, floor(textLength / 100))",
+    "duringAnimation": "plain pre-wrapped text",
+    "afterAnimation": "render full markdown once",
+    "resetOnTextChange": true,
+    "cleanupInterval": true
+  },
+  "loading": {
+    "messages": [
+      "Searching the internet...",
+      "Looking for connections...",
+      "Gathering the cool bits...",
+      "Brewing some ideas...",
+      "Almost there..."
+    ],
+    "messageIntervalMs": 2000,
+    "messageTransition": {
+      "mode": "wait",
+      "initial": {
+        "yPx": 20,
+        "opacity": 0
+      },
+      "animate": {
+        "yPx": 0,
+        "opacity": 1
+      },
+      "exit": {
+        "yPx": -20,
+        "opacity": 0
+      },
+      "durationMs": 500
+    },
+    "cardMinHeightPx": 400,
+    "spinner": "8px Loader2 icon with continuous rotation",
+    "decoration": "2px dashed #d1d5db rounded overlay at -8px inset with 50% opacity"
+  },
+  "error": {
+    "icon": "48px red crossed-circle",
+    "heading": "SYSTEM_FAULT:\nNEURAL ENGINE FAILURE",
+    "message": "Unable to process prompt. Please try regenerating.",
+    "headingStyle": "JetBrains Mono, 14px, uppercase, letter spacing, #ef4444",
+    "decoration": "2px dashed #fca5a5 rounded overlay at -8px inset with 50% opacity",
+    "cardMinHeightPx": 400
+  },
+  "optimisticPlaceholder": {
+    "id": "temp-${Date.now()}-${randomInt(0,999)}",
+    "rootPosition": {
+      "x": 0,
+      "y": 0
+    },
+    "childEstimate": {
+      "x": "parent.x + parent.width + 400",
+      "y": "parent.y"
+    },
+    "width": 400,
+    "text": "",
+    "prompts": [],
+    "links": [],
+    "status": "generating",
+    "versionIndex": 0,
+    "versions": [],
+    "replacement": "replace temporary node with backend node by temporary id",
+    "failure": "retain temporary node and set status to error",
+    "centerDelayMs": 50
+  },
+  "emptyState": {
+    "shownWhen": "nodes.length === 0",
+    "title": "GRIDSCAPE",
+    "inputPlaceholder": "What do you want to explore?",
+    "description": "GRIDSCAPE IS AN INFINITE SPATIAL-KNOWLEDGE-ENGINE FOR MAPPING COMPLEX IDEAS... START WITH ANY TOPIC AND GENERATE NON-LINEAR RESEARCH NODES...",
+    "submitBehavior": "trim prompt, ignore empty, generate root node, clear input",
+    "titleResponsiveFont": "40px on mobile, 60px on desktop",
+    "inputAutoFocus": true
+  },
+  "randomTopics": [
+    "Evolution of Video Games",
+    "Quantum Entanglement",
+    "Rise of the Roman Empire",
+    "History of Artificial Intelligence",
+    "Deep Sea Ecosystems"
+  ],
+  "reset": {
+    "buttonText": "[ RESET CANVAS ]",
+    "confirmation": "Reset the entire canvas? All nodes will be lost.",
+    "behavior": "if confirmed, clear client nodes and reset transform",
+    "resetTransform": {
+      "x": 0,
+      "y": 0,
+      "scale": "0.6 on mobile, 0.85 otherwise"
+    }
+  },
+  "badges": {
+    "capacity": {
+      "text": "CAPACITY: {nodeCount} NODES",
+      "desktopOnly": true,
+      "position": "bottom-left"
+    },
+    "characters": {
+      "text": "{activeVersionCharacterCount} CHARS",
+      "position": "toolbar bottom-right",
+      "font": "JetBrains Mono"
+    },
+    "nodeToolbar": {
+      "format": "NODE {arrayIndexPlusOne}.{versionIndex}",
+      "versionCounter": "{versionIndexPlusOne}/{versionCountOrOne}",
+      "generatingCharacters": "---"
+    }
+  },
+  "dragging": {
+    "nodeGrabTargets": [
+      "toolbar",
+      "card"
+    ],
+    "stopPropagation": true,
+    "pointerCapture": true,
+    "worldDelta": "(currentPointer - startPointer) / transform.scale",
+    "position": "startNodePosition + worldDelta",
+    "persistOn": "pointerup",
+    "persistMethod": "PUT",
+    "persistPath": "/api/canvas/{canvasId}/nodes/{nodeId}/position",
+    "persistBody": {
+      "x": "node.x",
+      "y": "node.y"
+    },
+    "textAndControls": "stop propagation to prevent canvas or node drag"
+  },
+  "markdown": {
+    "linkPreprocessing": "replace whitespace in markdown link targets with %20",
+    "linkTargetDecoding": "decodeURIComponent before metadata matching",
+    "clickableMatch": "metadata label and decoded target must both match",
+    "matchedLink": {
+      "element": "button",
+      "behavior": "stop propagation and generate child using target or label and current node id"
+    },
+    "unmatchedLink": {
+      "element": "anchor",
+      "behavior": "preserve href and children"
+    },
+    "body": "pre-wrapped text",
+    "exploreSection": "backend removes ## Explore further and exposes its bullets as prompts"
+  },
+  "accessibility": {
+    "ariaLabels": {
+      "explore": "Explore topic",
+      "surprise": "Surprise me with a random topic",
+      "zoomOut": "Zoom out",
+      "zoomIn": "Zoom in",
+      "previousVersion": "Previous version",
+      "nextVersion": "Next version",
+      "regenerate": "Regenerate node",
+      "delete": "Delete node and descendants"
+    },
+    "titles": {
+      "regenerate": "Regenerate",
+      "delete": "Close"
+    },
+    "focus": "auto-focus the empty-state prompt input"
+  },
+  "motion": {
+    "node": {
+      "initial": {
+        "opacity": 0,
+        "scale": 0.9
+      },
+      "animate": {
+        "opacity": 1,
+        "scale": 1
+      },
+      "exit": {
+        "opacity": 0,
+        "scale": 0.9
+      },
+      "exitDurationMs": 200,
+      "layout": true
+    },
+    "suggestions": {
+      "initial": {
+        "opacity": 0,
+        "xPx": -10
+      },
+      "animate": {
+        "opacity": 1,
+        "xPx": 0
+      },
+      "delayMs": 300
+    },
+    "hoverSuggestion": {
+      "translateXpx": -1,
+      "translateYpx": -2
+    }
+  },
+  "api": {
+    "createCanvas": "POST /api/canvas",
+    "getNodes": "GET /api/canvas/{canvasId}/nodes",
+    "generate": "POST /api/canvas/{canvasId}/generate",
+    "regenerate": "POST /api/canvas/{canvasId}/nodes/{nodeId}/regenerate",
+    "delete": "DELETE /api/canvas/{canvasId}/nodes/{nodeId}",
+    "version": "PUT /api/canvas/{canvasId}/nodes/{nodeId}/version",
+    "position": "PUT /api/canvas/{canvasId}/nodes/{nodeId}/position",
+    "measure": "PUT /api/canvas/{canvasId}/nodes/{nodeId}/measure"
+  }
+}
